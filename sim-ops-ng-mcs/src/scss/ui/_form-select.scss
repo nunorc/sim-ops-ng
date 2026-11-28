@@ -1,5 +1,15 @@
 .form-select:not([multiple]) {
 	& option {
-		color: $black;
+		color: $gray-900;
+		background-color: $white;
+	}
+}
+
+@if $enable-dark-mode {
+	@include color-mode(dark) {
+		.form-select:not([multiple]) option {
+			color: $white;
+			background-color: $body-bg-dark;
+		}
 	}
 }

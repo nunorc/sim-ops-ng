@@ -7,6 +7,7 @@ Collect changes under `## Unreleased` and rename it when cutting a release.
 ## Unreleased
 
 - Fixed false errors and stale state when loading a scenario, and outdated information in the admin panel.
+- Fixed unreadable dropdown options in the MCS Ground Station panel when using the dark theme.
 
 ## 0.0.1 - 2026-10-25
 
