@@ -7,6 +7,7 @@ import secrets
 import logging
 import subprocess
 import sys
+from typing import Any
 from urllib.parse import urlsplit
 
 from .utils import resolve_control_request
@@ -72,7 +73,7 @@ def require_login():
     return not session.get("admin")
 
 
-def _backend_error(response):
+def _backend_error(response) -> tuple[dict[str, Any], int]:
     """(error_dict, status_code) for a non-200 backend response, keeping the API's error detail."""
     try:
         detail = response.json().get("detail")
@@ -83,7 +84,7 @@ def _backend_error(response):
     return {"error": str(detail) if detail else f"Backend error: {response.status_code}"}, response.status_code
 
 
-def _backend_get(path, params=None):
+def _backend_get(path, params=None) -> tuple[dict[str, Any], int]:
     """GET path from the backend; returns (json_or_error_dict, status_code)."""
     try:
         response = requests.get(
@@ -100,7 +101,7 @@ def _backend_get(path, params=None):
         return {"error": "Cannot connect to backend"}, 503
 
 
-def _backend_post(path, payload, timeout=REQUEST_TIMEOUT):
+def _backend_post(path, payload, timeout=REQUEST_TIMEOUT) -> tuple[dict[str, Any], int]:
     """POST payload to path on the backend; returns (json_or_error_dict, status_code)."""
     try:
         response = requests.post(
