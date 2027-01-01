@@ -470,6 +470,7 @@ def test_restart_during_long_tick_runs_one_thread(sim, monkeypatch):
 
     monkeypatch.setattr(so.core.GroundStationSim, "update", counting_update)
     sim.time_factor = 2.0  # 2 s of wall-clock sleep per tick
+    monkeypatch.setattr(so.core, "CMD_POLL_S", 2.0)
     sim.start_loop()
     old_thread = sim._thread
     assert wait_for(lambda: ticks_by_thread.get(old_thread.name) == 1)
