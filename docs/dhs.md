@@ -33,6 +33,7 @@ logs, and mass memory. It includes a FDIR process, Bus name `dhs`.
 | `dhs_chain` | `A`, `B` | `TC_DHS_001`, `002` — a swap forces OBSW safe and AOCS SUN |
 | `dhs_obsw_mode` | `safe`, `nominal` | `TC_DHS_011`, `012` |
 | `dhs_mem_dump_enabled` | `true`, `false` | `TC_DHS_021`, `022` |
+| `dhs_delete_files` | `command-seq`, `orbit-control`, `science-seq`, `fd-ttq` | `TC_DHS_031`–`034` — deletes every `dhs_uploaded` file of that type; succeeds if there are none |
 | `dhs_memory` | 0–100 | — (instructor) |
 | `dhs_uploaded` | any | — appends to `dhs_uploaded`, dropping the oldest beyond 10 |
 | `trigger_safe_mode` | — | — (instructor, link-independent) |

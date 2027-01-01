@@ -8,6 +8,9 @@ from ._common import set_choice, set_enum, safe_chain_swap, finite_float
 # memory dump rate in S-band low bit rate, in percent of memory per second
 LBR_DUMP_RATE = 0.2778
 
+# file types SpaCon can uplink; dhs_uploaded entries read "<type> > <name>"
+SCHEDULED_FILE_TYPES = ('command-seq', 'orbit-control', 'science-seq', 'fd-ttq')
+
 class DHS(Protocol):
     def init(self, scenario:Scenario | None = None) -> None: ...
     def update(self, _state: SpacecraftState, ts: float) -> SpacecraftState: ...
@@ -143,5 +146,9 @@ class DHSMin:
             # broadcast every tick: keep the last 10, as dhs_tc_history does
             state.dhs_uploaded = (state.dhs_uploaded + [value])[-10:]
             result = True
+        if command == 'dhs_delete_files':
+            result = value in SCHEDULED_FILE_TYPES
+            if result:
+                state.dhs_uploaded = [x for x in state.dhs_uploaded if not str(x).startswith(f"{value} > ")]
 
         return result

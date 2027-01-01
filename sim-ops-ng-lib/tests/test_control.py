@@ -376,3 +376,28 @@ def test_dhs_uploaded_is_capped(link_up):
     for i in range(15):
         link_up._do_control(_tc("dhs_uploaded", f"fd > {i}"))
     assert link_up.spacecraft.state.dhs_uploaded == [f"fd > {i}" for i in range(5, 15)]
+
+
+@pytest.mark.parametrize("file_type", ["command-seq", "orbit-control", "science-seq", "fd-ttq"])
+def test_dhs_delete_files_by_type(link_up, file_type):
+    types = ["command-seq", "orbit-control", "science-seq", "fd-ttq"]
+    files = [f"{t} > {i}" for i in range(2) for t in types]
+    for name in files:
+        link_up._do_control(_tc("dhs_uploaded", name))
+
+    for _ in range(2):  # the second time there is nothing left to delete
+        assert link_up._do_control(_tc("dhs_delete_files", file_type))["status"] == "g:REL g:ACC g:EXE"
+        assert link_up.spacecraft.state.dhs_uploaded == [f for f in files if not f.startswith(file_type)]
+
+
+def test_dhs_delete_files_ignores_file_names(link_up):
+    link_up._do_control(_tc("dhs_uploaded", "command-seq > fd-ttq > x"))
+    link_up._do_control(_tc("dhs_delete_files", "fd-ttq"))
+    assert link_up.spacecraft.state.dhs_uploaded == ["command-seq > fd-ttq > x"]
+
+
+@pytest.mark.parametrize("value", ["", "fd", "unknown", None])
+def test_dhs_delete_files_unknown_type(link_up, value):
+    link_up._do_control(_tc("dhs_uploaded", "fd-ttq > x"))
+    assert link_up._do_control(_tc("dhs_delete_files", value))["status"] == "g:REL g:ACC r:EXE"
+    assert link_up.spacecraft.state.dhs_uploaded == ["fd-ttq > x"]

@@ -104,7 +104,7 @@ OPERATOR_TC_CONTROLS = frozenset({
     'eps_chain', 'eps_sol_array_1_reset', 'eps_sol_array_2_reset',
     'eps_power_cycle_aocs', 'eps_power_cycle_ttc', 'eps_power_cycle_acu', 'eps_power_cycle_pdu',
     'eps_ttc_s_tx', 'eps_ttc_s_rx', 'eps_ttc_x_tx', 'eps_ttc_x_rx',
-    'dhs_chain', 'dhs_obsw_mode', 'dhs_mem_dump_enabled', 'dhs_uploaded',
+    'dhs_chain', 'dhs_obsw_mode', 'dhs_mem_dump_enabled', 'dhs_uploaded', 'dhs_delete_files',
     'pl_gnss_status', 'pl_camera_status', 'pl_sdr_status',
 })
 

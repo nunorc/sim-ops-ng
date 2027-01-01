@@ -60,6 +60,10 @@ export default {
 				{ 'sub': 'DHS', 'desc': 'Set OBSW to nominal mode', 'tc': 'TC_DHS_012', 'tm': 'DHS > OBSW Mode' },
 				{ 'sub': 'DHS', 'desc': 'Enable memory downlink dump', 'tc': 'TC_DHS_021', 'tm': 'DHS > Memory Dump' },
 				{ 'sub': 'DHS', 'desc': 'Disable memory downlink dump', 'tc': 'TC_DHS_022', 'tm': 'DHS > Memory Dump' },
+				{ 'sub': 'DHS', 'desc': 'Delete scheduled command sequence files', 'tc': 'TC_DHS_031', 'tm': 'DHS > Scheduled Time Tagged Files' },
+				{ 'sub': 'DHS', 'desc': 'Delete scheduled orbit control files', 'tc': 'TC_DHS_032', 'tm': 'DHS > Scheduled Time Tagged Files' },
+				{ 'sub': 'DHS', 'desc': 'Delete scheduled science sequence files', 'tc': 'TC_DHS_033', 'tm': 'DHS > Scheduled Time Tagged Files' },
+				{ 'sub': 'DHS', 'desc': 'Delete scheduled flight dynamics TTQ files', 'tc': 'TC_DHS_034', 'tm': 'DHS > Scheduled Time Tagged Files' },
 
 				{ 'sub': 'Payload', 'desc': 'Power on GNSS receiver (nm)', 'tc': 'TC_PL_001', 'tm': 'Payload > GNSS Status' },
 				{ 'sub': 'Payload', 'desc': 'Power off GNSS receiver (nm)', 'tc': 'TC_PL_002', 'tm': 'Payload > GNSS Status' },

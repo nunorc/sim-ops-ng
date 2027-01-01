@@ -369,6 +369,10 @@ onMounted(() => {
 								<button @click="addStack('TC_DHS_012', 'dhs_obsw_mode', 'nominal')" type="button" class="btn btn-sm btn-outline-theme app-tc-btn" title="Set OBSW to Nominal Mode">TC_DHS_012</button>
 								<button @click="addStack('TC_DHS_021', 'dhs_mem_dump_enabled', true)" type="button" class="btn btn-sm btn-outline-theme app-tc-btn" title="Enable Memory Dump">TC_DHS_021</button>
 								<button @click="addStack('TC_DHS_022', 'dhs_mem_dump_enabled', false)" type="button" class="btn btn-sm btn-outline-theme app-tc-btn" title="Disable Memory Dump">TC_DHS_022</button>
+								<button @click="addStack('TC_DHS_031', 'dhs_delete_files', 'command-seq')" type="button" class="btn btn-sm btn-outline-theme app-tc-btn" title="Delete Scheduled Command Sequence Files">TC_DHS_031</button>
+								<button @click="addStack('TC_DHS_032', 'dhs_delete_files', 'orbit-control')" type="button" class="btn btn-sm btn-outline-theme app-tc-btn" title="Delete Scheduled Orbit Control Files">TC_DHS_032</button>
+								<button @click="addStack('TC_DHS_033', 'dhs_delete_files', 'science-seq')" type="button" class="btn btn-sm btn-outline-theme app-tc-btn" title="Delete Scheduled Science Sequence Files">TC_DHS_033</button>
+								<button @click="addStack('TC_DHS_034', 'dhs_delete_files', 'fd-ttq')" type="button" class="btn btn-sm btn-outline-theme app-tc-btn" title="Delete Scheduled Flight Dynamics TTQ Files">TC_DHS_034</button>
 							</div>
 						</div>
 						<div class="app-tc-group">

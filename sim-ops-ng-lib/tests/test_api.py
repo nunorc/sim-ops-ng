@@ -234,6 +234,14 @@ def test_tc_stack_accepts_user_or_admin_password(fake_sim_api):
     assert client.delete("/api/tc-stack/0", headers=nobody).status_code == 401
 
 
+def test_operator_can_push_dhs_delete_files(fake_sim_api):
+    client, results = fake_sim_api
+    results["tc_stack_push"] = {"success": True}
+    tc = {"system": "spacecraft", "command": "TC_DHS_031", "control": "dhs_delete_files", "value": "command-seq"}
+    user = {"X-User-Password": "user-pw", "X-Admin-Password": ""}
+    assert client.post("/api/tc-stack", json=tc, headers=user).status_code == 200
+
+
 def test_tc_stack_delete_out_of_range(fake_sim_api):
     client, results = fake_sim_api
     results["tc_stack_delete"] = {"success": False, "error": "No TC at index 3 (stack has 0)"}
